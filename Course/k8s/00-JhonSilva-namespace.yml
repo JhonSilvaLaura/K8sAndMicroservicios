@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: jhonsilva-namespace
+  labels:
+    name: jhonsilva-namespace
+    author: jhonsilva

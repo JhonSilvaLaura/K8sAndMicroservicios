@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: student-config
+  namespace: jhonsilva-namespace
+  labels:
+    app: student
+    author: jhonsilva
+data:
+  SERVER_PORT_DEFAULT: "8080"
+  SERVER_PORT_ALT: "8081"
+  COURSE_SERVICE_URL_8090: "http://course-service.jhonsilva-namespace.svc.cluster.local:8090"
+  COURSE_SERVICE_URL_8091: "http://course-service-8091.jhonsilva-namespace.svc.cluster.local:8091"

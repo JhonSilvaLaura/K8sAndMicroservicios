@@ -1,0 +1,71 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: student-deployment-8081
+  namespace: jhonsilva-namespace
+  labels:
+    app: student
+    version: v2
+    author: jhonsilva
+    port: "8081"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: student
+      version: v2
+  template:
+    metadata:
+      labels:
+        app: student
+        version: v2
+        author: jhonsilva
+        port: "8081"
+    spec:
+      containers:
+      - name: student
+        image: jhonbrayansilvalaura/student-service:v7
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 8081
+          name: http
+          protocol: TCP
+        env:
+        - name: R2DBC_URL
+          valueFrom:
+            secretKeyRef:
+              name: student-secret
+              key: R2DBC_URL
+        - name: DB_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: student-secret
+              key: DB_USERNAME
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: student-secret
+              key: DB_PASSWORD
+        - name: SERVER_PORT
+          value: "8081"
+        - name: COURSE_SERVICE_URL
+          value: "http://course-service-8091.jhonsilva-namespace.svc.cluster.local:8091"
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+        livenessProbe:
+          tcpSocket:
+            port: 8081
+          initialDelaySeconds: 60
+          periodSeconds: 10
+          failureThreshold: 3
+        readinessProbe:
+          tcpSocket:
+            port: 8081
+          initialDelaySeconds: 30
+          periodSeconds: 5
+          failureThreshold: 3

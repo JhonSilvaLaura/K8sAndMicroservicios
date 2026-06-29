@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: course-service-8091
+  namespace: jhonsilva-namespace
+  labels:
+    app: course
+    author: jhonsilva
+    port: "8091"
+spec:
+  type: ClusterIP
+  selector:
+    app: course
+    version: v2
+    port: "8091"
+  ports:
+  - port: 8091
+    targetPort: 8091
+    protocol: TCP
+    name: http

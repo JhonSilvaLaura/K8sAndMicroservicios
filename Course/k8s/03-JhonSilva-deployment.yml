@@ -1,0 +1,72 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: course-deployment
+  namespace: jhonsilva-namespace
+  labels:
+    app: course
+    version: v1
+    author: jhonsilva
+    port: "8090"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: course
+      version: v1
+  template:
+    metadata:
+      labels:
+        app: course
+        version: v1
+        author: jhonsilva
+        port: "8090"
+    spec:
+      containers:
+      - name: course
+        image: jhonbrayansilvalaura/course-service:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 8090
+          name: http
+          protocol: TCP
+        env:
+        - name: SERVER_PORT
+          valueFrom:
+            configMapKeyRef:
+              name: course-config
+              key: SERVER_PORT_DEFAULT
+        - name: SPRING_R2DBC_URL
+          valueFrom:
+            secretKeyRef:
+              name: course-secret
+              key: R2DBC_URL
+        - name: SPRING_R2DBC_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: course-secret
+              key: R2DBC_USERNAME
+        - name: SPRING_R2DBC_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: course-secret
+              key: R2DBC_PASSWORD
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+        livenessProbe:
+          tcpSocket:
+            port: 8090
+          initialDelaySeconds: 60
+          periodSeconds: 10
+          failureThreshold: 3
+        readinessProbe:
+          tcpSocket:
+            port: 8090
+          initialDelaySeconds: 30
+          periodSeconds: 5
+          failureThreshold: 3

@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: Course
+  r2dbc:
+    url: r2dbc:postgresql://ep-rough-violet-adi6ri0k-pooler.c-2.us-east-1.aws.neon.tech:5432/course?sslmode=require
+    username: neondb_owner
+    password: npg_pHT4NJx3gnSG
+
+server:
+  port: ${SERVER_PORT:8090}
+
+logging:
+  level:
+    pe.edu.vallegrande: DEBUG
+    io.r2dbc.postgresql: DEBUG
